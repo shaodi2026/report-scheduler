@@ -1,0 +1,30 @@
+# report-scheduler
+
+> A zero-dependency Python 3.11+ tool that generates scheduled reports from CSV/JSON data: define a report task once (grouping + sum/count/avg/max/min aggregations, Markdown or CSV output), give it a daily/weekly/monthly schedule, and get exact next-run times, automatic retries on failure, and a queryable run history with success-rate summaries.
+
+## Core features
+
+- Report tasks: CSV or JSON data source, group-by columns, aggregations (sum, count, avg, max, min), Markdown or CSV output.
+- Schedules: daily, weekly on chosen weekdays, monthly on a chosen day or month-end; short months are clamped (a day-31 task runs on Feb 28/29); every schedule has a fixed time of day (hour:minute) and computes exact next run times.
+- Runner with retry policy: max attempts and interval between attempts; runs that exhaust retries are marked failed with the last error recorded.
+- Run history: every run records start/finish time, status, duration, attempts and error; summaries report totals, success rate and recent failures; history can persist to a JSON file.
+
+## When to use it
+
+Daily/weekly sales or operations summaries, recurring spreadsheet rollups, and any "same report, every period" job that today is done by hand in a spreadsheet. It is a building block: pair it with cron, a task queue, or a chat/email pusher for delivery.
+
+## Install
+
+Requires Python 3.11+. From the repository root:
+
+    pip install .
+    # or run without installing:
+    PYTHONPATH=src python3 examples/demo.py
+
+## Tests
+
+    PYTHONPATH=src python3 -m unittest discover -s tests
+
+## Service note
+
+This open-source tool is the scheduling/reporting base for a workplace-efficiency service: automated daily and weekly reports, and scheduled business-report delivery built on top of it.
